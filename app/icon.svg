@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ink { fill: #171717; } .body { fill: #fdfdfc; stroke: #171717; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #ededec; } .body { fill: #111110; stroke: #ededec; } }
+  </style>
+  <rect class="body" x="4" y="4" width="24" height="24" rx="1" stroke-width="2"/>
+  <rect class="ink" x="11" y="10" width="2" height="2"/><rect class="ink" x="11" y="13" width="2" height="2"/><rect class="ink" x="11" y="16" width="2" height="2"/>
+  <rect class="ink" x="19" y="10" width="2" height="2"/><rect class="ink" x="19" y="13" width="2" height="2"/><rect class="ink" x="19" y="16" width="2" height="2"/>
+</svg>

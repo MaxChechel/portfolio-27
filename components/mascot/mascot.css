@@ -1,0 +1,142 @@
+/*
+ * Mascot. A fixed layer outside page flow: resizing the body reflows nothing
+ * on the page. The engine sets the root's transform, the box's width and
+ * height, and the transforms of the eye squares.
+ */
+
+.mascot-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.mascot {
+  --mascot-form-ms: 200ms;
+  --mascot-fade-ms: 140ms;
+  --mascot-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  position: absolute;
+  left: 0;
+  /* Body bottom sits half a handle above the floor line, so the handles rest on it. */
+  bottom: calc(var(--floor) + 3.5px);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity var(--mascot-fade-ms) linear;
+  will-change: transform;
+}
+
+.mascot-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  translate: -50% 0;
+}
+
+.mascot-body {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xs);
+  background-color: color-mix(in srgb, var(--color-ink) 4%, transparent);
+  outline: var(--line-selection) solid var(--color-ink);
+  outline-offset: calc(var(--line-selection) * -1);
+  transition:
+    border-radius var(--mascot-form-ms) var(--mascot-ease),
+    background-color var(--mascot-form-ms) var(--mascot-ease);
+}
+
+.mascot[data-form="terminal"] .mascot-body {
+  border-radius: var(--radius-md);
+  background-color: var(--color-ink);
+}
+
+/* Handles: 7 by 7, centred on the corners */
+.mascot-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 1.5px;
+  background: var(--color-ground);
+  transition:
+    opacity var(--mascot-form-ms) var(--mascot-ease),
+    scale var(--mascot-form-ms) var(--mascot-ease);
+}
+
+.mascot-handle[data-corner="tl"] { top: -3.5px; left: -3.5px; }
+.mascot-handle[data-corner="tr"] { top: -3.5px; right: -3.5px; }
+.mascot-handle[data-corner="bl"] { bottom: -3.5px; left: -3.5px; }
+.mascot-handle[data-corner="br"] { bottom: -3.5px; right: -3.5px; }
+
+.mascot[data-form="terminal"] .mascot-handle {
+  opacity: 0;
+  scale: 0.4;
+}
+
+/* Eyes: 14 by 14 each, centres 11px either side of the body centre, at 46% height */
+.mascot-eyes {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink);
+  transition: color var(--mascot-form-ms) var(--mascot-ease);
+}
+
+.mascot[data-form="terminal"] .mascot-eyes {
+  color: var(--color-ground);
+}
+
+.mascot-eye {
+  position: absolute;
+  top: calc(46% - 7px);
+  width: 14px;
+  height: 14px;
+}
+
+.mascot-eye[data-side="left"] { left: calc(50% - 18px); }
+.mascot-eye[data-side="right"] { left: calc(50% + 4px); }
+
+.mascot-cell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 0.8px;
+  background: currentColor;
+}
+
+/* Prompt: the right eye blinks like a caret */
+.mascot[data-expression="prompt"] .mascot-eye[data-side="right"] {
+  animation: mascot-caret 1.06s steps(1, end) infinite;
+}
+
+@keyframes mascot-caret {
+  50% { opacity: 0; }
+}
+
+/* Status line: 2px above the 80 by 80 bounding box */
+.mascot-status {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-ground);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: var(--text-mono-label);
+  font-weight: var(--text-mono-label--font-weight);
+  line-height: var(--text-mono-label--line-height);
+  white-space: pre;
+}
+
+.mascot[data-reduced] .mascot-eye {
+  animation: none;
+}

@@ -1,0 +1,93 @@
+/*
+ * Design tokens. Values match the Figma variables ("MC Portfolio" and
+ * "MC Portfolio / Size") and the MC/ text styles.
+ *
+ * Colors use light-dark(), so the theme follows the system by default and
+ * data-theme="light" or data-theme="dark" on <html> pins it.
+ *
+ * `static` keeps every token in the output, so plain CSS (the mascot) can use
+ * them even when no utility class does.
+ */
+
+@theme static {
+  /* Color: monochrome, ink on ground */
+  --color-*: initial;
+  --color-ground: light-dark(#fdfdfc, #111110);
+  --color-card: light-dark(#ffffff, #191918);
+  --color-raised: light-dark(#f3f3f1, #1c1c1b);
+  --color-line: light-dark(#e6e6e3, #2a2a28);
+  --color-grey: light-dark(#6f6f6f, #a0a09e);
+  --color-ink: light-dark(#171717, #ededec);
+  --color-canvas: light-dark(#e9e9e7, #060606);
+
+  /* Radius */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-full: 999px;
+
+  /* Type: size, line height, tracking, weight */
+  --text-*: initial;
+  --text-display: 40px;
+  --text-display--line-height: 50px;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-heading: 24px;
+  --text-heading--line-height: 30px;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 600;
+  --text-title: 17px;
+  --text-title--line-height: 24px;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 500;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+  --text-mono: 12px;
+  --text-mono--line-height: 16px;
+  --text-mono-label: 11px;
+  --text-mono-label--line-height: 18px;
+  --text-mono-label--font-weight: 500;
+
+  /* Shadows are not part of the brand */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Spacing scale, 4 to 72. Tailwind's default 4px step covers the same values
+     (p-1, p-2, p-3, p-4, p-6, p-8, p-12, p-18). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* Lines */
+  --line-hairline: 1px;
+  --line-selection: 1.75px;
+
+  /* Layout */
+  --content-width: 1040px;
+  --page-padding: 24px;
+  --floor: 36px; /* top edge of the floor line, from the bottom of the viewport */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
